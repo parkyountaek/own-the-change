@@ -3,6 +3,9 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
+import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +44,27 @@ class HostParityTests(unittest.TestCase):
                 self.assertIn(mode, READER.MODES)
                 self.assertEqual(reader_modes(split_entry(CLAUDE / "commands" / f"{name}.md")[1]), [mode])
                 self.assertEqual(reader_modes(split_entry(ROOT / "skills" / name / "SKILL.md")[1]), [mode])
+
+    def test_packaged_readers_deliver_the_same_focused_follow_ups(self):
+        document = READER.PROTOCOL.read_text(encoding="utf-8")
+        cases = (
+            ("debrief", "plan", "### Explanation depth"),
+            ("understanding", "debrief", "### Optional depth"),
+            ("review", "understanding", "## Follow-up"),
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            packages = BUILD.build_plugins(Path(directory) / "build")
+            for host, package in packages.items():
+                reader = Path(package) / "scripts/read_protocol.py"
+                for mode, previous, heading in cases:
+                    with self.subTest(host=host, mode=mode):
+                        result = subprocess.run(
+                            [sys.executable, str(reader), "--mode", mode, "--have", previous],
+                            cwd=directory, capture_output=True, text=True, check=True,
+                        )
+                        self.assertIn(heading, result.stdout)
+                        self.assertEqual(result.stdout, READER.select_sections(document, mode, [previous]))
+                        self.assertNotIn("## Record contract", result.stdout)
 
     def test_shared_entry_offers_every_checkpoint_mode(self):
         body = split_entry(ROOT / "skills/own-the-change/SKILL.md")[1]

@@ -75,22 +75,26 @@ Do not run another agent or model just to phrase a question or estimate tokens. 
 
 Use the actual scoped diff and execution output to answer six topics:
 
-1. What changed?
+1. What changed? Lead with the previous and current behavior for the same condition. For a refactor, name what stays the same. If the baseline is missing, say so and describe only the supported behavior.
 2. Why did it change? Ground the reason in the task and evidence; label an inferred reason.
-3. Which files and behavior are affected?
-4. Which tests actually ran, against which scope, and what happened?
-5. What do those tests not establish?
+3. Which files and behavior are affected? Point to the decision in the inspected code with a repository-relative path and symbol. Link it when the host supports it. Use a line number only after checking the exact revision. For changes without symbols, cite a section or setting.
+4. Which tests actually ran, against which scope, and what happened? Distinguish simulated dependencies from live integrations. Say which path ran when a successful command skipped the changed operation.
+5. What do those tests not establish? Name the most consequential untested case and a check that would resolve it.
 6. What remains risky or unverified, and where would a related fix start?
 
 Separate core behavior, tests, and incidental changes, and keep them and the six topics traceable in the record's Changed Files, Test Evidence, Key Explanation, and Remaining Risks. For the complete workflow, continue to the Understanding Check; a debrief-only request need not become a quiz.
 
-When it clarifies an important behavior, add one small before/after input-output example or a short cause-and-effect note tied to the inspected code. Label invented inputs as illustrations, not executed tests. Avoid explaining the same diff twice.
+### Explanation depth
+
+Treat the six topics as coverage, not six required headings. Default to three short parts covering change and reason, code and impact, then evidence and the next check. Use one concrete input throughout. Prefer an exact input from a test that ran. Preserve its whitespace and escapes. Label any altered or combined example as illustrative even if its parts passed separately. Never claim an intermediate value was observed unless it was captured. A request for a simpler explanation calls for everyday terms and the visible effect. For a code walkthrough, trace one input through the controlling decision to its result and explain the design trade-off supported by the task. For a follow-up, expand only the requested point.
+
+When asked for a flow, or when branching makes a walkthrough hard to follow, show a compact diagram in place of repeated prose. Use Mermaid if supported or a plain-text arrow trace. Label branch conditions, include the relevant failure or skip path, and distinguish inferred paths from executed ones. For a straight-line change, show the sequence without inventing a branch. Explanation depth never starts questions or recording on its own.
 
 ## Understanding Check
 
 ### Default: a short multiple-choice sequence
 
-Normally plan three questions from the scoped change. Check the reason through a before/after case or test where possible, not an abstract "why" first. Adjust for risk:
+Classify the scoped consequences before choosing a question count or focus. An isolated, reversible formatting change with no demonstrated downstream dependency is low risk (two questions), even for a design-focused check. Use medium when a wrong result affects other behavior or callers without serious consequences. Check the reason through a before/after case or test where possible.
 
 | Risk | Question budget | Distinct coverage |
 | --- | --- | --- |
@@ -121,6 +125,8 @@ After each valid selection, briefly explain the correct behavior and any importa
 On early stop, note where it stopped and mark unasked or skipped topics unchecked. Keep earlier answers and gaps; never label an interrupted check fully answered or erase it as "No response." Finishing needs no correct answer or `confirmed` status. Distinguish recognition from independent explanation without presenting the status as a grade or a reason to keep testing. Disclose important unverified risks even when the user stops.
 
 ### Optional depth
+
+If the user chooses a focus, spend the existing budget on it first. For basics, ask what changes for a concrete input. For design, ask which constraint explains the decision. For application, ask where a related fix would start or what happens on an untested input whose behavior follows from the code. Mark predictions as such. Keep other distinct risk topics where the budget permits. Do not require a menu choice or start a new sequence when the focus changes.
 
 Use free-text questions only when the user asks for them or to explain the change in their own words. Accept keywords and fragments. Reuse an explanation the user volunteers instead of insisting on a number. A request for more depth need not switch to free text, and high risk never requires an essay.
 
@@ -218,6 +224,10 @@ follow_up_reason: Explain the authorization boundary and where a related fix sta
 ```
 
 This version sends no reminders. A requested later review uses the same multiple-choice default, about the reason, a risk, or where a small related fix would start. Independent recall or free text is optional and must be requested; a correct selection is not evidence of unaided recall. Record the actual review date, answers, gaps, and status without erasing earlier evidence or treating a scheduled date as a review that happened. Do not score the user or change code unasked.
+
+For a requested review, use only the records the user selects. If the selection is unclear, ask for paths or a bounded selection before opening records. Never scan unrelated history. Use an earlier gap to prioritize a fresh case, checking the current diff and tests before applying an old conclusion. Separate historical evidence from current behavior. If the change is unavailable, summarize the historical gap with current status `unknown` and avoid a speculative quiz.
+
+When asked for recurring difficulties, group the same concrete misconception only across at least two distinct selected tasks with explicit evidence in the user's replies or recorded feedback. Cite task IDs and suggest one practice case per pattern. Distinguish later corrections from unresolved gaps. Skips, absent replies, duplicate reviews and test failures alone cannot establish a pattern. Say when evidence is insufficient. A summary alone starts no quiz, creates no profile and writes no record.
 
 A saved review is a new record under the actual review date with a distinct task ID such as `<original-task-id>-review-1`. Link the earlier local record in Goal and say whether the original change scope is unchanged. Leave the earlier answer, status, and planned dates intact; they are suggested review dates, not deadlines.
 

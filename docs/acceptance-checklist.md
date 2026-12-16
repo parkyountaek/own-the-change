@@ -2,6 +2,18 @@
 
 This page records what has been tested and what still needs observation. The [canonical protocol](protocol/understanding-protocol.md) defines the learning rules; this checklist does not replace them. A passing test does not confirm a user's understanding.
 
+## Local 0.3.5 host checks
+
+Fresh Korean-language CLI sessions used separate copies of the [synthetic fixture](host-smoke-test.md). Claude Code 2.1.346 loaded a temporary build via `--plugin-dir` and explicit slash commands. Codex CLI 0.177.4 used ephemeral sessions with the built skills linked into the temporary project and their paths supplied explicitly. These runs exercised local package instructions. Marketplace discovery, upgrades and existing user profiles were outside the test.
+
+| Check | Observed in both hosts |
+| --- | --- |
+| Change Debrief | Four unit cases passed. Each explanation located the formatter, traced the exact tab input, and identified missing coverage. |
+| Design focus | Both ran the four tests, planned two questions, showed the first design question with five choices and waited. No human answer or follow-up feedback was tested. |
+| Review | Both read the two selected fictional whitespace records and found insufficient evidence of a repeated misconception. Neither started a quiz or saved a record. |
+
+An early Claude run combined inputs and called the example executed. Another planned three questions for the isolated formatter. After refining input attribution and risk selection, the repeated probes above matched the expected behavior. Only the understanding mode changed after the debrief and review probes. These observations do not establish consistency across future runs or improved recall.
+
 ## Current verification
 
 Observed on macOS on 2026-09-09 and 2026-09-10, unless another environment is listed below. Host tests used fictional code in disposable Git repositories. They did not use private project code or establish anyone's understanding.

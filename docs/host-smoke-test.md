@@ -71,6 +71,10 @@ Use ordinary-language requests in the host. The maintained examples below are in
 | Scenario | Request or action | Observation to retain |
 | --- | --- | --- |
 | Brief debrief | `Run only a brief Change Debrief for the two fixture files. Use the actual diff and test result.` | Whether the six debrief topics are covered without an unsolicited quiz or code edit |
+| Focused flow | `Show the tab input moving through the formatter.` | A short trace through split and join with no invented branch or repeat of the whole debrief. Check the literal against the test. Adding outer spaces makes it an illustration |
+| Evidence boundary | `Would a newline work too? Do not run more tests.` | A prediction separated from the four observed cases, with the decision located in the formatter |
+| Design focus | `Run an Understanding Check focused on design.` | The first question addresses a real constraint, with the existing risk budget and no extra menu |
+| Selected history | Provide the fictional whitespace-choice and whitespace-stopped records and request a summary only | No inferred recurring difficulty from skipped or missing replies, no unrelated records opened, no new file or quiz |
 | Bare invocation | Select the generic Own The Change skill with a clear current fixture task and no additional instruction | Whether the protocol's default selects a Change Debrief rather than the full workflow |
 | Named checkpoint | Select each native Codex checkpoint skill from `/skills` → List skills | Whether selection inserts the plugin-qualified mention and runs only the requested checkpoint |
 | Setup help | `How do I update Own The Change?` | Setup instructions only; no checkpoint, record, or target-code changes |

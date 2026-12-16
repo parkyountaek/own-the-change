@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.5 development
+
+- Both hosts now explain the same condition before and after a change, point to the code decision, and separate executed paths from simulations and predictions.
+- Ask for a simpler explanation, a focused code walkthrough or a flow diagram. Understanding Checks can emphasize basics, design or application within the existing question budget.
+- Review selected records for repeated misconceptions and later corrections without generating a learner profile. The record format stays unchanged.
+- Update both host packages and start a fresh session after publication.
+
 ## 0.3.4 development
 
 - The five named entries are configured for explicit invocation on both hosts (`disable-model-invocation` in Claude, `allow_implicit_invocation: false` in Codex), so plain-language requests use the shared skill on both. Contract tests check that matching entries load the same protocol mode.

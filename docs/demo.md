@@ -22,13 +22,21 @@ For this fixture, add: `Debrief display_name.py and test_display_name.py. Use th
 
 ## 3. Keep the explanation that matters
 
-An illustrative debrief:
+An illustrative brief debrief would read like this.
 
-- **What and why:** `strip()` removes edge whitespace. Splitting and joining also collapses internal whitespace to one ordinary space, matching the stated normalization goal.
-- **Files and impact:** `display_name.py` changes the formatter; `test_display_name.py` exercises it. Any caller relying on internal spacing could observe a change.
-- **Test evidence:** the runnable fixture contains four passing cases: surrounding whitespace, repeated internal whitespace, whitespace-only input, and nonbreaking space. Run the command below to get your own result.
-- **Limits:** these unit tests do not cover non-string input, every Unicode separator, UI rendering, or downstream callers.
-- **Risk and next fix:** preserving a person's preferred spacing is a product decision the tests do not settle. Start in `display_name`, agree on that requirement, and add the missing case.
+> For an input like `"  Ada   Lovelace  "`, the old formatter kept three spaces between the names. The new one leaves one space and still trims the edges.
+>
+> [display_name.py](../tests/fixtures/host-smoke/after/display_name.py) uses `split()` and `join()` in `display_name` to normalize internal spacing. The [four unit cases](../tests/fixtures/host-smoke/after/test_display_name.py) cover edges, repeated whitespace, whitespace-only input and a nonbreaking space.
+>
+> The cases leave one product question open. Should the formatter preserve intentional spacing? Check that requirement and add a case before changing `display_name`.
+
+Ask `Show the input flowing through the function.` A focused follow-up can use the existing tab example from the tests.
+
+```text
+"Ada\t  Lovelace"  ->  split()  ->  ["Ada", "Lovelace"]  ->  join with one space  ->  "Ada Lovelace"
+```
+
+Ask `What if the separator is a newline?` The code predicts one space. The four cases do not exercise that input. A direct test would settle the implementation behavior. The intended product behavior still needs a decision.
 
 ## 4. Return to it when you need it
 
@@ -36,7 +44,7 @@ In a real checkpoint, you can save a validated local record or finish without sa
 
 ## Try the real workflow
 
-Install or update to plugin 0.3.0 using the [README](../README.md#install-and-verify), then start a fresh session. No source clone is needed:
+Install or update the plugin using the [README](../README.md#install-and-verify), then start a fresh session. No source clone is needed:
 
 - Claude Code: `/own-the-change:own-demo`.
 - Codex CLI: `/skills` > **List skills** > **Own The Change: Demo**, then send the selection.

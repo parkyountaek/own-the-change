@@ -54,11 +54,25 @@ The goal is simple: a week later, you can still explain why the change was neede
 1. **Plan Check (optional):** think through likely changes, risks, and tests before coding.
 2. **Change Debrief:** review what changed, why, what was tested, and what still needs checking.
 3. **Understanding Check (optional):** normally answer three multiple-choice questions, one at a time, with short feedback. Simple changes use two; high-risk changes can use up to five. You can stop early or request free text.
-4. **Save and revisit:** the agent saves a Markdown record at `docs/ai-understanding/YYYY-MM-DD/<task-id>.md`.
-
-The [understanding protocol](docs/protocol/understanding-protocol.md) defines learning, record, and privacy behavior. The plugin does not edit or approve your code. It adds no separate server or telemetry; your coding agent's own data policies still apply.
+4. **Save and revisit (optional):** keep a Markdown record at `docs/ai-understanding/YYYY-MM-DD/<task-id>.md` or finish in conversation.
 
 </details>
+
+### Choose how much detail you want
+
+Start with `Give me a brief Change Debrief.` Then ask for just the part you want to explore.
+
+| Goal | Example request |
+| --- | --- |
+| Understand the effect | Explain the same input before and after in everyday language. |
+| Find the decision | Walk me through the function and show the path that skips the update. |
+| Check the evidence | Which dependencies were simulated? Which paths ran against a real installation? |
+| Practice maintenance | Run an Understanding Check focused on where a related fix would start. |
+| Revisit earlier work | Review these two attached records for recurring misunderstandings. Summarize only, without saving. |
+
+See the [worked example](docs/demo.md#3-keep-the-explanation-that-matters) for a short explanation and an optional flow.
+
+The [understanding protocol](docs/protocol/understanding-protocol.md) defines learning, record, and privacy behavior. The plugin does not edit or approve your code. It adds no separate server or telemetry; your coding agent's own data policies still apply.
 
 ## Supported tools
 
