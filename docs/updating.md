@@ -2,15 +2,18 @@
 
 You do not need to clone the repository again. Refresh the marketplace, update its installed package, then start a new session. These steps apply to installation from `parkyountaek/own-the-change`; [local installations](#local-installations) use a different source.
 
-The 0.3.0 development package adds Demo, Doctor, four content choices plus uncertainty, compact entry instructions, and conversation-only completion. The record schema is unchanged. See the [current acceptance scope](acceptance-checklist.md#onboarding-and-compact-instructions-030); older verification below applies only to its stated versions.
+## Update from a checkout
 
-On September 11, 2026, these commands upgraded existing GitHub installations from 0.2.3 to 0.3.0 in disposable profiles with Claude Code 2.1.236 and Codex CLI 0.154.0. Both cache contents matched published commit `41d831fb2d5d033fd0e5cbff0480a29867833af5`. Start a new session after updating; installation success alone does not establish that a running conversation has loaded new instructions.
+If you already have this repository, run the helper for each installed host. It refreshes the registered GitHub marketplace and compares its package version with the installed version. It does not pull the checkout or install unpublished edits.
 
-On September 11, 2026, both command sequences below upgraded existing GitHub installations from 0.2.2 to 0.2.3 in disposable profiles, using Claude Code 2.1.236 and Codex CLI 0.153.4. See the [0.2.3 verification details](acceptance-checklist.md#multi-question-update-023); the earlier [0.2.2 verification](acceptance-checklist.md#multiple-choice-update-022) and [0.2.0 to 0.2.1 check](acceptance-checklist.md#published-update-from-020-to-021) are retained separately.
+```sh
+python3 scripts/update_plugin.py claude
+python3 scripts/update_plugin.py codex
+```
 
-Version 0.2.3 expands Understanding Check to normally three questions, two for low-risk changes, and up to five for high-risk changes, one at a time with visible progress. Incorrect or unsure replies receive feedback before the next planned question; stopping early preserves earlier answers. Update the installed instructions and start a fresh session to replace the 0.2.2 single-question behavior. Record fields do not change in 0.2.3.
+Claude defaults to user scope. For a project or local installation, run the script by absolute path from the corresponding project with `--scope project` or `--scope local`. The helper skips matching versions and refuses downgrades. If a disabled Codex plugin needs an update, the helper stops before `plugin add` can enable it. After an update it checks the installed version and enabled state. Start a new session to load the changes.
 
-Version 0.2.2 introduced `response_mode` to new records. The current bundled validator accepts existing 0.2.1 records without rewriting them; a pre-0.2.2 validator will reject the new field. Installation checks do not by themselves verify a conversation; the acceptance page records separate synthetic probes and remaining host checks.
+Append `--check` to compare with the **cached** marketplace without refreshing it. Exit codes are 0 for a match or successful update, 1 for a pending update in check mode, and 2 for an error. If your CLI lacks JSON listings, use the manual commands below.
 
 ## Claude Code
 
@@ -54,3 +57,13 @@ Do not delete personal configuration or learning records to force an update. The
 If Git reports local changes or a diverged branch, preserve those changes and resolve the conflict; do not reset the checkout as an update shortcut.
 
 Updating plugin files does not migrate or validate old learning records automatically. If a record schema changes, follow the explicit migration notes in the [changelog](../CHANGELOG.md) and [protocol](protocol/understanding-protocol.md).
+
+## Earlier verification
+
+On September 11, 2026, these commands upgraded existing GitHub installations from 0.2.3 to 0.3.0 in disposable profiles with Claude Code 2.1.236 and Codex CLI 0.154.0. Both cache contents matched published commit `41d831fb2d5d033fd0e5cbff0480a29867833af5`. Start a new session after updating; installation success alone does not establish that a running conversation has loaded new instructions.
+
+On September 11, 2026, both command sequences below upgraded existing GitHub installations from 0.2.2 to 0.2.3 in disposable profiles, using Claude Code 2.1.236 and Codex CLI 0.153.4. See the [0.2.3 verification details](acceptance-checklist.md#multi-question-update-023); the earlier [0.2.2 verification](acceptance-checklist.md#multiple-choice-update-022) and [0.2.0 to 0.2.1 check](acceptance-checklist.md#published-update-from-020-to-021) are retained separately.
+
+Version 0.2.3 expands Understanding Check to normally three questions, two for low-risk changes, and up to five for high-risk changes, one at a time with visible progress. Incorrect or unsure replies receive feedback before the next planned question; stopping early preserves earlier answers. Update the installed instructions and start a fresh session to replace the 0.2.2 single-question behavior. Record fields do not change in 0.2.3.
+
+Version 0.2.2 introduced `response_mode` to new records. The current bundled validator accepts existing 0.2.1 records without rewriting them; a pre-0.2.2 validator will reject the new field. Installation checks do not by themselves verify a conversation; the acceptance page records separate synthetic probes and remaining host checks.
